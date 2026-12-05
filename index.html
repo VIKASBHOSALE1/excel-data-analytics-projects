@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A web preview of the Excel retail sales and customer analysis dashboard.">
+  <title>Retail Sales &amp; Customer Analysis</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #152b3a;
+      --muted: #62717d;
+      --line: #e1e8e9;
+      --paper: #f3f7f6;
+      --card: #ffffff;
+      --teal: #087f78;
+      --teal-dark: #075f5b;
+      --blue: #4475b8;
+      --amber: #c7833a;
+      --rose: #b86161;
+      --slate: #91a0a7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--teal-dark); }
+    .topbar { background: #102e39; color: #d7efea; padding: 14px max(24px, calc((100vw - 1120px) / 2)); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 60px; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { color: var(--teal); font-size: .78rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.045em; }
+    .intro { max-width: 680px; margin: 0; color: var(--muted); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 16px; border: 1px solid #b7d8d2; border-radius: 10px; background: #fff; color: var(--teal-dark); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 12px #183a3a0a; }
+    .button:hover { background: #eaf5f2; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0 18px; }
+    .kpi, .panel, .note { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 8px 24px #153b3a08; }
+    .kpi { min-height: 145px; padding: 19px 20px; position: relative; overflow: hidden; }
+    .kpi::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--teal); }
+    .kpi:nth-child(2)::before { background: var(--blue); }
+    .kpi:nth-child(3)::before { background: #22958d; }
+    .kpi:nth-child(4)::before { background: var(--amber); }
+    .kpi-label { color: var(--muted); font-size: .88rem; font-weight: 650; }
+    .kpi-value { display: block; margin: 13px 0 4px; font-size: clamp(1.8rem, 3vw, 2.35rem); font-weight: 760; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .kpi-detail { color: var(--muted); font-size: .8rem; }
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .panel { padding: 22px; }
+    .panel h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.015em; }
+    .panel-subtitle { margin: 5px 0 23px; color: var(--muted); font-size: .84rem; }
+    .bar-row { display: grid; grid-template-columns: minmax(92px, 1.1fr) 3fr 42px; align-items: center; gap: 12px; margin: 16px 0; }
+    .bar-label { color: #304653; font-size: .87rem; }
+    .track { height: 10px; overflow: hidden; border-radius: 99px; background: #edf1f1; }
+    .fill { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--teal); }
+    .fill.blue { background: var(--blue); }
+    .fill.amber { background: var(--amber); }
+    .fill.rose { background: var(--rose); }
+    .fill.slate { background: var(--slate); }
+    .bar-value { color: var(--ink); font-size: .88rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .note { margin-top: 16px; padding: 17px 20px; color: #586a73; font-size: .86rem; }
+    .note strong { color: var(--ink); }
+    .note p { margin: 0; }
+    .note p + p { margin-top: 8px; }
+    footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .hero { align-items: flex-start; flex-direction: column; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panels { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      main { padding: 32px 16px 44px; }
+      .topbar { padding-inline: 16px; }
+      .kpis { gap: 10px; }
+      .kpi { min-height: 130px; padding: 16px; }
+      .panel { padding: 18px 15px; }
+      .bar-row { grid-template-columns: 92px 1fr 36px; gap: 8px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Excel portfolio &nbsp; / &nbsp; Retail analysis</div>
+  <main>
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Dashboard preview</div>
+        <h1>Retail Sales &amp; Customer Analysis</h1>
+        <p class="intro">A browser-friendly view of the KPI dashboard, with order status and regional net sales from the companion Excel analysis.</p>
+      </div>
+      <a class="button" href="Excel_Project%20-%20Retail%20sales%20and%20customer%20analysis.xlsx" download aria-label="Download the retail sales Excel workbook">Download Excel workbook <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <section class="kpis" aria-label="Key performance indicators">
+      <article class="kpi"><div class="kpi-label">Total orders</div><strong class="kpi-value">15</strong><div class="kpi-detail">Records in the cleaned sales sheet</div></article>
+      <article class="kpi"><div class="kpi-label">Completed orders</div><strong class="kpi-value">11</strong><div class="kpi-detail">73.3% of all orders</div></article>
+      <article class="kpi"><div class="kpi-label">Net sales</div><strong class="kpi-value">19,950</strong><div class="kpi-detail">Completed orders only · workbook units</div></article>
+      <article class="kpi"><div class="kpi-label">Average sales value</div><strong class="kpi-value">5,740</strong><div class="kpi-detail">Value shown in the Excel dashboard</div></article>
+    </section>
+
+    <section class="panels" aria-label="Sales breakdowns">
+      <article class="panel">
+        <h2>Orders by status</h2>
+        <p class="panel-subtitle">15 cleaned records · count by current order status</p>
+        <div class="bar-row"><span class="bar-label">Completed</span><span class="track"><span class="fill" style="width:73.3%"></span></span><span class="bar-value">11</span></div>
+        <div class="bar-row"><span class="bar-label">Cancelled</span><span class="track"><span class="fill blue" style="width:6.7%"></span></span><span class="bar-value">1</span></div>
+        <div class="bar-row"><span class="bar-label">Returned</span><span class="track"><span class="fill amber" style="width:6.7%"></span></span><span class="bar-value">1</span></div>
+        <div class="bar-row"><span class="bar-label">Pending</span><span class="track"><span class="fill rose" style="width:6.7%"></span></span><span class="bar-value">1</span></div>
+        <div class="bar-row"><span class="bar-label">Missing review</span><span class="track"><span class="fill slate" style="width:6.7%"></span></span><span class="bar-value">1</span></div>
+      </article>
+      <article class="panel">
+        <h2>Net sales by region</h2>
+        <p class="panel-subtitle">Completed sales only · amounts use workbook units</p>
+        <div class="bar-row"><span class="bar-label">West</span><span class="track"><span class="fill" style="width:70.4%"></span></span><span class="bar-value">14,050</span></div>
+        <div class="bar-row"><span class="bar-label">South</span><span class="track"><span class="fill blue" style="width:25.1%"></span></span><span class="bar-value">5,000</span></div>
+        <div class="bar-row"><span class="bar-label">North</span><span class="track"><span class="fill amber" style="width:4.5%"></span></span><span class="bar-value">900</span></div>
+      </article>
+    </section>
+
+    <aside class="note" aria-label="Metric and data notes">
+      <p><strong>Metric note:</strong> The Excel dashboard's 5,740 “Average sales value” is the average of sales totals across five order-status groups. It is not a per-order average. Using completed net sales divided by completed orders gives 1,813.64.</p>
+      <p>This page is a static snapshot and will not recalculate when workbook data changes. The workbook includes sample names and customer IDs; amounts are shown without a currency symbol because the workbook does not specify a currency.</p>
+    </aside>
+
+    <footer>
+      <p>Source: <a href="Excel_Project%20-%20Retail%20sales%20and%20customer%20analysis.xlsx">retail sales and customer analysis workbook</a>.</p>
+      <p><a href="https://github.com/VIKASBHOSALE1/excel-data-analytics-projects">View project repository</a></p>
+    </footer>
+  </main>
+</body>
+</html>
+

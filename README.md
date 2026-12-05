@@ -2,6 +2,10 @@
 
 A small portfolio of hands-on Excel workbooks for practicing spreadsheet skills and retail sales analysis.
 
+## Hosted dashboard
+
+[View the Retail Sales & Customer Analysis dashboard](https://vikasbhosale1.github.io/excel-data-analytics-projects/). The web page is a static snapshot; download the workbook below for the complete formula-driven Excel project.
+
 ## Workbooks
 
 - [`Excel_Practice_Workbook.xlsx`](Excel_Practice_Workbook.xlsx) — practice workbook covering text cleanup, formulas, statistics, data validation, lookup concepts, and Excel shortcuts.
